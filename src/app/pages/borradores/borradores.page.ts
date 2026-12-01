@@ -49,6 +49,8 @@ import { VentaService } from '../../services/venta.service';
   ],
 })
 export class BorradoresPage implements OnInit {
+  cargando = true;
+  errorCarga = '';
   borradores: BorradorVenta[] = [];
   clientes: Cliente[] = [];
   perfumes: Perfume[] = [];
@@ -67,19 +69,27 @@ export class BorradoresPage implements OnInit {
 
   // Este método carga los borradores locales y los datos de la API.
   async cargarDatos(): Promise<void> {
-    this.borradores = await this.borradorService.listar();
+    this.cargando = true;
+    this.errorCarga = '';
     this.cdr.markForCheck();
-
     try {
-      const [clientes, perfumes] = await Promise.all([
-        this.clienteService.listar(),
-        this.perfumeService.listar(),
-      ]);
-      this.clientes = clientes;
-      this.perfumes = perfumes;
+      this.borradores = await this.borradorService.listar();
       this.cdr.markForCheck();
-    } catch {
-      // Los borradores locales siguen disponibles aunque la API no responda.
+      try {
+        const [clientes, perfumes] = await Promise.all([
+          this.clienteService.listar(),
+          this.perfumeService.listar(),
+        ]);
+        this.clientes = clientes;
+        this.perfumes = perfumes;
+      } catch {
+        // Los borradores locales siguen disponibles aunque la API no responda.
+      }
+    } catch (error: unknown) {
+      this.errorCarga = error instanceof Error ? error.message : 'No fue posible cargar los borradores.';
+    } finally {
+      this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 

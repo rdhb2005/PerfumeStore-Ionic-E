@@ -40,6 +40,8 @@ import { ClienteService } from '../../services/cliente.service';
   ],
 })
 export class ClientesPage implements OnInit {
+  cargando = true;
+  errorCarga = '';
   clientes: Cliente[] = [];
 
   constructor(
@@ -53,11 +55,17 @@ export class ClientesPage implements OnInit {
 
   // Este método carga los clientes registrados.
   async cargarClientes(): Promise<void> {
+    this.cargando = true;
+    this.errorCarga = '';
+    this.cdr.markForCheck();
     try {
       this.clientes = await this.clienteService.listar();
       this.cdr.markForCheck();
     } catch (error) {
-      alert(this.mensajeError(error));
+      this.errorCarga = this.mensajeError(error);
+    } finally {
+      this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 

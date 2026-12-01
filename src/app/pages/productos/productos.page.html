@@ -57,7 +57,18 @@
       </div>
     </section>
 
-    <section class="records" aria-label="Catálogo de perfumes">
+    <section class="records" aria-label="Catálogo de perfumes" [attr.aria-busy]="cargando">
+      @if (cargando && perfumes.length === 0) {
+        @for (placeholder of [1, 2]; track placeholder) {
+          <div class="ps-skeleton-card product-skeleton" aria-hidden="true">
+            <div class="ps-skeleton-line photo"></div>
+            <div class="ps-skeleton-line short"></div>
+            <div class="ps-skeleton-line title"></div>
+            <div class="ps-skeleton-grid"><div class="ps-skeleton-line"></div><div class="ps-skeleton-line"></div></div>
+            <div class="ps-skeleton-grid"><div class="ps-skeleton-line action"></div><div class="ps-skeleton-line action"></div></div>
+          </div>
+        }
+      }
       <ion-card *ngFor="let perfume of perfumes; let i = index" [style.--record-index]="i">
         <div class="record-layout">
           <section class="media-zone" [class.has-photo]="fotoDe(perfume)">
@@ -156,7 +167,7 @@
         </div>
       </ion-card>
 
-      <div class="empty-state" *ngIf="!cargando && perfumes.length === 0">
+      <div class="empty-state" *ngIf="!cargando && tipoMensaje !== 'error' && perfumes.length === 0">
         <span>CATÁLOGO VACÍO</span>
         No hay perfumes para mostrar. Actualiza la lista para volver a consultar el servidor.
       </div>

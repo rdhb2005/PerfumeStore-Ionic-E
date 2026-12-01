@@ -43,4 +43,11 @@ export class PerfumeService {
   eliminar(id: number): Promise<null> {
     return this.api.delete(this.archivo, { id });
   }
+
+  listarDisponibles(): Promise<Perfume[]> {
+    return this.api.get<Perfume[]>(
+      API_ENDPOINTS.perfumesDisponibles
+    )
+  }
+
 }

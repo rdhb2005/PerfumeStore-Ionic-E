@@ -16,13 +16,32 @@
         Historial persistente en MySQL. El servidor calcula totales y actualiza el stock.
       </p>
 
-      <ion-button expand="block" (click)="agregarVenta()" class="primary-action">
+      <ion-button expand="block" (click)="agregarVenta()" class="primary-action" [disabled]="cargando">
         <span>REGISTRAR VENTA</span>
         <span class="flecha">→</span>
       </ion-button>
     </section>
 
-    <section class="records">
+    <section class="records" [attr.aria-busy]="cargando" aria-label="Lista de ventas">
+      @if (cargando) {
+        <div class="ps-loading-status" role="status">Cargando ventas…</div>
+        @if (ventas.length === 0) {
+          @for (placeholder of [1, 2]; track placeholder) {
+            <div class="ps-skeleton-card" aria-hidden="true">
+              <div class="ps-skeleton-line short"></div>
+              <div class="ps-skeleton-line title"></div>
+              <div class="ps-skeleton-line"></div>
+              <div class="ps-skeleton-grid"><div class="ps-skeleton-line"></div><div class="ps-skeleton-line"></div></div>
+              <div class="ps-skeleton-grid"><div class="ps-skeleton-line action"></div><div class="ps-skeleton-line action"></div></div>
+            </div>
+          }
+        }
+      }
+      @if (!cargando && errorCarga) {
+        <div class="load-error" role="alert"><strong>No se pudo cargar la lista.</strong><span>{{ errorCarga }}</span>
+          <ion-button class="record-action" [disabled]="cargando" expand="block" (click)="cargarDatos()">REINTENTAR</ion-button>
+        </div>
+      }
       <ion-card *ngFor="let venta of ventas">
         <ion-card-header>
           <div class="record-number">#{{ venta.id }}</div>
@@ -40,15 +59,18 @@
           </div>
 
           <div class="acciones">
-            <ion-button expand="block" (click)="editarVenta(venta)" class="record-action">
+            <ion-button expand="block" (click)="editarVenta(venta)" class="record-action" [disabled]="cargando">
               <span>EDITAR</span><span class="flecha">→</span>
             </ion-button>
-            <ion-button expand="block" color="danger" (click)="eliminarVenta(venta)" class="record-action danger-action">
+            <ion-button expand="block" (click)="eliminarVenta(venta)" class="record-action danger-action" [disabled]="cargando">
               <span>ELIMINAR</span><span class="flecha">→</span>
             </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
+      @if (!cargando && !errorCarga && ventas.length === 0) {
+        <p class="vacio">Todavía no hay ventas registrados.</p>
+      }
     </section>
   </main>
 </ion-content>

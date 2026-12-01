@@ -10,6 +10,7 @@ export const API_ENDPOINTS = {
   perfumes: 'perfumes.php',
   clientes: 'clientes.php',
   ventas: 'ventas.php',
+  perfumesDisponibles: 'perfumes-disponibles.php'
 } as const;
 
 export type ApiEndpoint = (typeof API_ENDPOINTS)[keyof typeof API_ENDPOINTS];

@@ -167,3 +167,24 @@ ion-action-sheet.ps-media-sheet::part(button) {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+:root { --ps-gutter: clamp(16px,4vw,32px); --ps-divider: rgba(13,13,12,.2); }
+ion-toolbar { --min-height: 56px; }
+ion-title { font-size: 13px; }
+ion-content { --padding-bottom: var(--ion-safe-area-bottom, 0px); }
+ion-button { min-width: 0; }
+ion-button:not([disabled]):active { transform: scale(.965); }
+ion-button:not([disabled]):active .flecha, ion-button:not([disabled]):active .arrow { transform: translateX(3px); }
+ion-button:focus-visible::part(native) { outline: 2px solid var(--ps-ink); outline-offset: -3px; }
+@keyframes ps-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.ps-loading-status { grid-column: 1/-1; font-size: 13px; color: var(--ps-muted); font-weight: 650; margin: 0; }
+.ps-skeleton-card { min-width: 0; display: grid; gap: 16px; padding: 18px; border: 1px solid var(--ps-divider); background: var(--ps-paper); }
+.ps-skeleton-line { height: 14px; width: 100%; background: #e0d5c9; animation: ps-skeleton 1.2s ease-in-out infinite alternate; }
+.ps-skeleton-line.short { width: 32%; height: 10px; }
+.ps-skeleton-line.title { width: 70%; height: 27px; }
+.ps-skeleton-line.action { height: 48px; }
+.ps-skeleton-line.photo { height: clamp(160px,45vw,220px); }
+.ps-skeleton-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+@keyframes ps-skeleton { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ps-skeleton-line { animation: none; } }

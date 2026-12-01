@@ -4,17 +4,17 @@
   --rose: #ddc9c0;
 }
 
+ion-app { display: flex; flex-direction: column; }
+ion-router-outlet { position: relative; flex: 1 1 0; min-height: 0; width: 100%; }
 .connectivity-banner {
-  position: fixed;
-  z-index: 99999;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 13px 16px;
+  padding: 12px 16px max(12px,var(--ion-safe-area-bottom,0px));
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--bone);
@@ -41,14 +41,16 @@
 
 .banner-copy span {
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .connectivity-banner button {
   flex: 0 0 auto;
   border: 0;
   border-bottom: 1px solid currentColor;
-  padding: 6px 0;
+  min-height: 44px;
+  padding: 8px 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -72,9 +74,8 @@
 
 @media (max-width: 620px) {
   .connectivity-banner {
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
+    gap: 12px;
+    padding-inline: 14px;
     align-items: flex-start;
   }
 

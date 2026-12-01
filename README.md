@@ -166,3 +166,8 @@ El diagrama y la explicación técnica se encuentran en `docs/sincronizacion-loc
 ## Multimedia e interacción gráfica
 
 La actividad de multimedia se implementa dentro del catálogo de perfumes. Se puede usar cámara o galería, guardar la fotografía de forma persistente en el dispositivo, consultar metadatos básicos y abrir un visor responsivo. La explicación técnica se encuentra en `docs/multimedia-interaccion-grafica.md`.
+## Geolocalización
+
+La pantalla principal incluye una sección **Ubicación para entrega**. Usa `@capacitor/geolocation` para solicitar permisos, obtener latitud, longitud y precisión, manejar permisos rechazados o GPS desactivado y abrir la ubicación en Google Maps. Los permisos Android se encuentran declarados en `android/app/src/main/AndroidManifest.xml`.
+
+La interfaz también fue compactada para mostrar más registros por pantalla en Perfumes, Clientes, Ventas y Borradores, conservando el diseño editorial y la adaptación móvil.

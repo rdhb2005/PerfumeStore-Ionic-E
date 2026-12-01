@@ -8,7 +8,7 @@
 
       <div class="panel-copy">
         <p class="kicker">CATÁLOGO / CLIENTES / VENTAS</p>
-        <h1>ENTRA.<br />CONECTA.<br />GESTIONA.</h1>
+        <h1>ENTRA.<br /> CONECTA.<br /> GESTIONA.</h1>
         <p class="panel-description">
           Administración de perfumería conectada a una API local mediante Apache y MySQL.
         </p>
@@ -29,7 +29,7 @@
         </p>
       </div>
 
-      <form (ngSubmit)="conectar()" class="formulario">
+      <form (ngSubmit)="conectar()" class="formulario" [attr.aria-busy]="conectando">
         <div class="field-group">
           <span class="field-index">01</span>
           <ion-input
@@ -90,7 +90,7 @@
       </form>
 
       @if (mensaje) {
-        <div class="estado" [class.error]="esError" [class.correcto]="!esError">
+        <div role="status" aria-live="polite" class="estado" [class.error]="esError" [class.correcto]="!esError">
           <span class="status-label">{{ esError ? 'ERROR' : 'ESTADO' }}</span>
           <span>{{ mensaje }}</span>
         </div>

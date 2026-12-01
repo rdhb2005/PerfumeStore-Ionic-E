@@ -44,6 +44,8 @@ import { PerfumeService } from '../../services/perfume.service';
   ],
 })
 export class VentasPage implements OnInit {
+  cargando = true;
+  errorCarga = '';
   ventas: Venta[] = [];
   clientes: Cliente[] = [];
   perfumes: Perfume[] = [];
@@ -61,6 +63,9 @@ export class VentasPage implements OnInit {
 
   // Este método carga ventas, clientes y perfumes desde la API.
   async cargarDatos(): Promise<void> {
+    this.cargando = true;
+    this.errorCarga = '';
+    this.cdr.markForCheck();
     try {
       const [ventas, clientes, perfumes] = await Promise.all([
         this.ventaService.listar(),
@@ -72,7 +77,10 @@ export class VentasPage implements OnInit {
       this.perfumes = perfumes;
       this.cdr.markForCheck();
     } catch (error) {
-      alert(this.mensajeError(error));
+      this.errorCarga = this.mensajeError(error);
+    } finally {
+      this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 

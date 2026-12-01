@@ -12,7 +12,7 @@ PerfumeStore conserva su dirección editorial de fondo hueso, tinta negra y rosa
 
 ## Jerarquía y layout
 
-- Títulos editoriales grandes, texto auxiliar compacto y etiquetas pequeñas consistentes.
+- Títulos editoriales fluidos, texto auxiliar legible y etiquetas consistentes. Las tarjetas se separan con espacios y bordes, con una columna en teléfonos y objetivos táctiles amplios.
 - Espaciado responsivo con `clamp()` y bloques que cambian de dos columnas a una en móvil.
 - Las fotografías son parte estructural de la ficha del perfume, no un adorno colocado encima del contenido.
 - Un solo lenguaje de bordes rectos y contraste, consistente con el resto de PerfumeStore.

@@ -15,11 +15,11 @@ Stack: `Sofia Pro`, `Manrope`, system UI. Los títulos usan peso alto, tracking 
 
 ## Forma
 
-Sistema de esquinas rectas. Separaciones con líneas de 1 px y bloques estructurales. Las fotografías se recortan con `object-fit: cover` dentro del catálogo y `contain` en el visor ampliado.
+Sistema de esquinas rectas. Separaciones con líneas de 1 px y bloques estructurales. Las fotografías se recortan con `object-fit: contain` dentro del catálogo móvil y en el visor ampliado.
 
 ## Espaciado
 
-Se priorizan márgenes fluidos con `clamp()` y cambios responsivos explícitos a 860 px y 620 px. La información principal mantiene espacio respirable; los metadatos se agrupan en bloques compactos.
+Se priorizan márgenes fluidos con `clamp()` y cambios responsivos por pantalla (una columna en teléfonos, varias en pantallas amplias). La información principal mantiene espacio respirable; los metadatos se agrupan en bloques compactos.
 
 ## Motion
 

@@ -30,33 +30,6 @@
       </div>
     </section>
 
-    <section class="sync-panel" aria-label="Estado de sincronización local y remota">
-      <div class="sync-copy">
-        <p class="eyebrow">SINCRONIZACIÓN LOCAL / REMOTA</p>
-        <div class="sync-status-line">
-          <span class="sync-dot" [class.offline]="estadoSincronizacion.tipo === 'sin-conexion'" [class.busy]="sincronizando"></span>
-          <strong>{{ textoSincronizacion }}</strong>
-        </div>
-        <p class="sync-message">{{ estadoSincronizacion.mensaje }}</p>
-        <small>{{ ultimaSincronizacionTexto }}</small>
-      </div>
-
-      <ion-button
-        class="sync-action"
-        expand="block"
-        (click)="sincronizarAhora()"
-        [disabled]="sincronizando"
-      >
-        @if (sincronizando) {
-          <ion-spinner name="crescent"></ion-spinner>
-          <span>SINCRONIZANDO...</span>
-        } @else {
-          <span>SINCRONIZAR AHORA</span>
-          <span class="flecha">↻</span>
-        }
-      </ion-button>
-    </section>
-
     <section class="acciones" aria-label="Navegación principal">
       <ion-button expand="block" routerLink="/productos" class="menu-action">
         <span><small>01</small> PERFUMES</span>
@@ -78,6 +51,85 @@
         <span><small>05</small> CAMBIAR CONEXIÓN</span>
         <span class="flecha">→</span>
       </ion-button>
+    </section>
+
+    <section class="sync-panel" aria-label="Estado de sincronización local y remota">
+      <div class="sync-copy">
+        <p class="eyebrow">SINCRONIZACIÓN LOCAL / REMOTA</p>
+        <div class="sync-status-line">
+          <span class="sync-dot" [class.offline]="estadoSincronizacion.tipo === 'sin-conexion'" [class.busy]="sincronizando"></span>
+          <strong>{{ textoSincronizacion }}</strong>
+        </div>
+        <p class="sync-message" role="status">{{ estadoSincronizacion.mensaje }}</p>
+        <small>{{ ultimaSincronizacionTexto }}</small>
+      </div>
+
+      <ion-button
+        class="sync-action"
+        expand="block"
+        (click)="sincronizarAhora()"
+        [disabled]="sincronizando"
+      >
+        @if (sincronizando) {
+          <ion-spinner name="crescent"></ion-spinner>
+          <span>SINCRONIZANDO...</span>
+        } @else {
+          <span>SINCRONIZAR AHORA</span>
+          <span class="flecha">↻</span>
+        }
+      </ion-button>
+    </section>
+
+    <section class="location-panel" aria-label="Ubicación para entrega">
+      <div class="location-copy">
+        <p class="eyebrow">GEOLOCALIZACIÓN / ENTREGA</p>
+        <div class="location-heading">
+          <strong>UBICACIÓN PARA ENTREGA</strong>
+          <span class="location-state" [class.error]="errorUbicacion">
+            {{ obteniendoUbicacion ? 'OBTENIENDO…' : (ubicacion ? 'UBICACIÓN LISTA' : (errorUbicacion ? 'REVISAR PERMISOS' : 'SIN UBICACIÓN')) }}
+          </span>
+        </div>
+
+        @if (obteniendoUbicacion && !ubicacion) {
+          <div class="ps-loading-status" role="status">Obteniendo ubicación…</div>
+          <div class="ps-skeleton-grid" aria-hidden="true"><div class="ps-skeleton-line"></div><div class="ps-skeleton-line"></div></div>
+        } @else if (ubicacion) {
+          <div class="coordinates-grid">
+            <p><span>LATITUD</span><strong>{{ coordenada(ubicacion.latitud) }}</strong></p>
+            <p><span>LONGITUD</span><strong>{{ coordenada(ubicacion.longitud) }}</strong></p>
+            <p><span>PRECISIÓN</span><strong>{{ precisionTexto() }}</strong></p>
+          </div>
+        } @else {
+          <p class="location-message" [class.error]="errorUbicacion">{{ mensajeUbicacion }}</p>
+        }
+      </div>
+
+      <div class="location-actions">
+        <ion-button
+          class="location-action"
+          expand="block"
+          (click)="obtenerUbicacion()"
+          [disabled]="obteniendoUbicacion"
+        >
+          @if (obteniendoUbicacion) {
+            <ion-spinner name="crescent"></ion-spinner>
+            <span>OBTENIENDO...</span>
+          } @else {
+            <span>{{ ubicacion ? 'ACTUALIZAR UBICACIÓN' : 'OBTENER MI UBICACIÓN' }}</span>
+            <span class="flecha">⌖</span>
+          }
+        </ion-button>
+
+        <ion-button
+          class="location-action map-action"
+          expand="block"
+          [disabled]="!ubicacion"
+          (click)="abrirUbicacionEnMapa()"
+        >
+          <span>VER EN GOOGLE MAPS</span>
+          <span class="flecha">↗</span>
+        </ion-button>
+      </div>
     </section>
   </main>
 </ion-content>

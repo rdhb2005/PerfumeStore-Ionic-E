@@ -16,13 +16,32 @@
         Estos borradores se guardan con Capacitor Preferences y permanecen en el dispositivo aunque cierres y vuelvas a abrir la aplicación.
       </p>
 
-      <ion-button expand="block" (click)="agregarBorrador()" class="primary-action">
+      <ion-button expand="block" (click)="agregarBorrador()" class="primary-action" [disabled]="cargando">
         <span>GUARDAR BORRADOR</span>
         <span class="flecha">→</span>
       </ion-button>
     </section>
 
-    <section class="records">
+    <section class="records" [attr.aria-busy]="cargando" aria-label="Lista de borradores">
+      @if (cargando) {
+        <div class="ps-loading-status" role="status">Cargando borradores…</div>
+        @if (borradores.length === 0) {
+          @for (placeholder of [1, 2]; track placeholder) {
+            <div class="ps-skeleton-card" aria-hidden="true">
+              <div class="ps-skeleton-line short"></div>
+              <div class="ps-skeleton-line title"></div>
+              <div class="ps-skeleton-line"></div>
+              <div class="ps-skeleton-grid"><div class="ps-skeleton-line"></div><div class="ps-skeleton-line"></div></div>
+              <div class="ps-skeleton-grid"><div class="ps-skeleton-line action"></div><div class="ps-skeleton-line action"></div></div>
+            </div>
+          }
+        }
+      }
+      @if (!cargando && errorCarga) {
+        <div class="load-error" role="alert"><strong>No se pudo cargar la lista.</strong><span>{{ errorCarga }}</span>
+          <ion-button class="record-action" [disabled]="cargando" expand="block" (click)="cargarDatos()">REINTENTAR</ion-button>
+        </div>
+      }
       <ion-card *ngFor="let borrador of borradores">
         <ion-card-header>
           <div class="record-number">LOCAL</div>
@@ -40,20 +59,20 @@
           </div>
 
           <div class="acciones tres-acciones">
-            <ion-button expand="block" (click)="editarBorrador(borrador)" class="record-action">
+            <ion-button expand="block" (click)="editarBorrador(borrador)" class="record-action" [disabled]="cargando">
               <span>EDITAR</span><span class="flecha">→</span>
             </ion-button>
-            <ion-button expand="block" color="success" (click)="registrarVenta(borrador)" class="record-action">
+            <ion-button expand="block" (click)="registrarVenta(borrador)" class="record-action" [disabled]="cargando">
               <span>REGISTRAR VENTA</span><span class="flecha">→</span>
             </ion-button>
-            <ion-button expand="block" color="danger" (click)="eliminarBorrador(borrador)" class="record-action danger-action">
+            <ion-button expand="block" (click)="eliminarBorrador(borrador)" class="record-action danger-action" [disabled]="cargando">
               <span>ELIMINAR</span><span class="flecha">→</span>
             </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
 
-      <p class="vacio" *ngIf="borradores.length === 0">
+      <p class="vacio" *ngIf="!cargando && !errorCarga && borradores.length === 0">
         NO HAY BORRADORES GUARDADOS EN ESTE DISPOSITIVO.
       </p>
     </section>

@@ -13,6 +13,7 @@ import {
 import { ConexionService } from '../services/conexion.service';
 import { EstadoConexionService, TipoEstadoConexion } from '../services/estado-conexion.service';
 import { EstadoSincronizacion, SincronizacionService } from '../services/sincronizacion.service';
+import { GeolocalizacionService, UbicacionActual } from '../services/geolocalizacion.service';
 
 @Component({
   selector: 'app-home',
@@ -33,6 +34,11 @@ export class HomePage implements OnInit, OnDestroy {
   servidor = '';
   estadoTipo: TipoEstadoConexion = 'comprobando';
   estadoTexto = 'COMPROBANDO';
+  ubicacion: UbicacionActual | null = null;
+  obteniendoUbicacion = false;
+  mensajeUbicacion = 'Todavía no se ha obtenido una ubicación.';
+  errorUbicacion = false;
+
   estadoSincronizacion: EstadoSincronizacion = {
     tipo: 'pendiente',
     mensaje: 'Esperando conexión para sincronizar.',
@@ -45,6 +51,7 @@ export class HomePage implements OnInit, OnDestroy {
     private readonly conexionService: ConexionService,
     private readonly estadoConexionService: EstadoConexionService,
     private readonly sincronizacionService: SincronizacionService,
+    private readonly geolocalizacionService: GeolocalizacionService,
     private readonly cdr: ChangeDetectorRef,
   ) {}
 
@@ -75,6 +82,44 @@ export class HomePage implements OnInit, OnDestroy {
   async sincronizarAhora(): Promise<void> {
     await this.estadoConexionService.verificarAhora();
     await this.sincronizacionService.sincronizar();
+  }
+
+
+  async obtenerUbicacion(): Promise<void> {
+    if (this.obteniendoUbicacion) return;
+
+    this.obteniendoUbicacion = true;
+    this.errorUbicacion = false;
+    this.mensajeUbicacion = 'Solicitando permiso y obteniendo ubicación...';
+    this.cdr.markForCheck();
+
+    try {
+      this.ubicacion = await this.geolocalizacionService.obtenerUbicacion();
+      this.mensajeUbicacion = 'Ubicación obtenida correctamente.';
+    } catch (error: unknown) {
+      this.ubicacion = null;
+      this.errorUbicacion = true;
+      this.mensajeUbicacion = error instanceof Error
+        ? error.message
+        : 'No fue posible obtener la ubicación.';
+    } finally {
+      this.obteniendoUbicacion = false;
+      this.cdr.markForCheck();
+    }
+  }
+
+  abrirUbicacionEnMapa(): void {
+    if (!this.ubicacion) return;
+    this.geolocalizacionService.abrirEnMapa(this.ubicacion);
+  }
+
+  coordenada(valor: number): string {
+    return valor.toFixed(6);
+  }
+
+  precisionTexto(): string {
+    if (!this.ubicacion) return '—';
+    return `${Math.round(this.ubicacion.precision)} m`;
   }
 
   get sincronizando(): boolean {
