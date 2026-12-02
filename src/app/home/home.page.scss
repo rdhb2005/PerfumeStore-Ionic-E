@@ -40,3 +40,17 @@ ion-spinner { flex: 0 0 auto; width: 20px; height: 20px; }
 @keyframes pulse { 50% { opacity: .4; transform: scale(.8); } }
 @media (max-width: 359px) { .hero-editorial,.acciones,.coordinates-grid { grid-template-columns: minmax(0,1fr); } .hero-object { display: none; } }
 @media (min-width: 740px) { .hero-editorial { grid-template-columns: minmax(0,1fr) minmax(180px,.5fr); } .acciones { grid-template-columns: repeat(4,minmax(0,1fr)); } .sync-panel,.location-panel { grid-template-columns: minmax(0,1fr) minmax(220px,.55fr); align-items: center; padding: 24px; } .coordinates-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+/* Panel de lectura del acelerómetro, con el mismo diseño de los módulos de Inicio. */
+.motion-panel { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--ps-line); background: var(--ps-paper); }
+.motion-copy { min-width: 0; }
+.motion-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 16px 0; }
+.motion-grid p,.motion-summary p { min-width: 0; margin: 0; padding: 10px 0; display: grid; gap: 5px; border-top: 1px solid var(--ps-divider); }
+.motion-grid span,.motion-summary span { font-size: 10px; font-weight: 750; color: var(--ps-muted); }
+.motion-grid strong { font-size: clamp(16px,4vw,28px); font-variant-numeric: tabular-nums; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.motion-grid small,.motion-note { font-size: 11px; line-height: 1.5; color: var(--ps-muted); }
+.motion-note { display: block; margin-top: 8px; }
+.motion-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.motion-summary strong { font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 359px) { .motion-grid { gap: 5px; } .motion-summary { grid-template-columns: minmax(0,1fr); } }
+@media (min-width: 740px) { .motion-panel { grid-template-columns: minmax(0,1fr) minmax(220px,.55fr); align-items: center; padding: 24px; } }

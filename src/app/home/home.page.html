@@ -131,5 +131,45 @@
         </ion-button>
       </div>
     </section>
+    <section class="motion-panel" aria-label="Sensor de movimiento">
+      <div class="motion-copy">
+        <p class="eyebrow">SENSORES / MOVIMIENTO</p>
+        <div class="location-heading">
+          <strong>ACELERÓMETRO</strong>
+          <span class="location-state" [class.error]="estadoMovimiento === 'error'">{{ textoMovimiento }}</span>
+        </div>
+        <p class="location-message" [class.error]="estadoMovimiento === 'error'" role="status">{{ mensajeMovimiento }}</p>
+        @if (lecturaMovimiento; as lectura) {
+          <div class="motion-grid" aria-label="Aceleración incluyendo gravedad">
+            <p><span>EJE X</span><strong>{{ lectura.x.toFixed(2) }}</strong><small>m/s²</small></p>
+            <p><span>EJE Y</span><strong>{{ lectura.y.toFixed(2) }}</strong><small>m/s²</small></p>
+            <p><span>EJE Z</span><strong>{{ lectura.z.toFixed(2) }}</strong><small>m/s²</small></p>
+          </div>
+          <div class="motion-summary">
+            <p><span>MAGNITUD</span><strong>{{ lectura.magnitud.toFixed(2) }} m/s²</strong></p>
+            <p><span>ESTADO ESTIMADO</span><strong>{{ actividadMovimiento }}</strong></p>
+            <p><span>INTERVALO DEL SENSOR</span><strong>{{ lectura.intervalo !== null ? lectura.intervalo.toFixed(1) + ' ms' : 'No disponible' }}</strong></p>
+          </div>
+          @if (!leyendoMovimiento) {
+            <small class="motion-note">Última lectura recibida; los valores no se están actualizando.</small>
+          }
+        } @else if (estadoMovimiento === 'iniciando') {
+          <div class="ps-skeleton-grid" aria-hidden="true"><div class="ps-skeleton-line"></div><div class="ps-skeleton-line"></div></div>
+        }
+        <small class="motion-note">Valores con gravedad. El estado de movimiento es aproximado.</small>
+      </div>
+      <div class="location-actions">
+        <ion-button class="location-action" expand="block" (click)="iniciarMovimiento()" [disabled]="leyendoMovimiento">
+          @if (estadoMovimiento === 'iniciando') {
+            <ion-spinner name="crescent"></ion-spinner><span>ESPERANDO SENSOR...</span>
+          } @else {
+            <span>INICIAR LECTURA</span><span class="flecha" aria-hidden="true">→</span>
+          }
+        </ion-button>
+        <ion-button class="location-action map-action" expand="block" (click)="detenerMovimiento()" [disabled]="!leyendoMovimiento">
+          <span>DETENER LECTURA</span><span class="flecha" aria-hidden="true">■</span>
+        </ion-button>
+      </div>
+    </section>
   </main>
 </ion-content>
