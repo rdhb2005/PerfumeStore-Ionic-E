@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara los recursos web y abre el proyecto nativo en Android Studio.
+# Prepara los recursos web y sincroniza Android sin abrir Android Studio.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
@@ -16,6 +16,3 @@ npm ls @capacitor/motion --depth=0
 ionic build
 npx cap sync android
 chmod +x android/gradlew
-if ! npx cap open android; then
-  open -a 'Android Studio' "$PWD/android"
-fi

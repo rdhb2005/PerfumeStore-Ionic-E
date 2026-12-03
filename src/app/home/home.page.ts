@@ -1,3 +1,4 @@
+import { ContextoPanelComponent } from '../components/contexto-panel/contexto-panel.component';
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -30,7 +31,8 @@ import { MovimientoService } from '../services/movimiento.service';
     IonContent,
     IonButton,
     IonSpinner,
-    RouterLink
+    RouterLink,
+    ContextoPanelComponent
   ],
 })
 export class HomePage implements OnInit, OnDestroy {

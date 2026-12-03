@@ -16,6 +16,8 @@
         Estos borradores se guardan con Capacitor Preferences y permanecen en el dispositivo aunque cierres y vuelvas a abrir la aplicación.
       </p>
 
+      <app-contexto-panel></app-contexto-panel>
+
       <ion-button expand="block" (click)="agregarBorrador()" class="primary-action" [disabled]="cargando">
         <span>GUARDAR BORRADOR</span>
         <span class="flecha">→</span>
@@ -62,7 +64,7 @@
             <ion-button expand="block" (click)="editarBorrador(borrador)" class="record-action" [disabled]="cargando">
               <span>EDITAR</span><span class="flecha">→</span>
             </ion-button>
-            <ion-button expand="block" (click)="registrarVenta(borrador)" class="record-action" [disabled]="cargando">
+            <ion-button expand="block" (click)="registrarVenta(borrador)" class="record-action" [disabled]="cargando || !contexto.decision().permiteVenta || contexto.actualizando()">
               <span>REGISTRAR VENTA</span><span class="flecha">→</span>
             </ion-button>
             <ion-button expand="block" (click)="eliminarBorrador(borrador)" class="record-action danger-action" [disabled]="cargando">

@@ -37,7 +37,7 @@ export class EstadoConexionService {
 
   private iniciado = false;
   private intervalo: ReturnType<typeof setInterval> | null = null;
-  private comprobando = false;
+  private comprobacionActiva: Promise<void> | null = null;
 
   private readonly escucharOnline = () => {
     void this.verificarAhora();
@@ -79,8 +79,15 @@ export class EstadoConexionService {
   }
 
   // Comprueba la red y después valida que el endpoint principal de la API responda.
-  async verificarAhora(): Promise<void> {
-    if (this.comprobando) return;
+  verificarAhora(): Promise<void> {
+    if (this.comprobacionActiva) return this.comprobacionActiva;
+    this.comprobacionActiva = this.comprobarApi().finally(() => {
+      this.comprobacionActiva = null;
+    });
+    return this.comprobacionActiva;
+  }
+
+  private async comprobarApi(): Promise<void> {
 
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.marcarSinRed();
@@ -94,8 +101,6 @@ export class EstadoConexionService {
       this.actualizar('sin-configurar', 'Todavía no se ha configurado un servidor API.');
       return;
     }
-
-    this.comprobando = true;
 
     const controlador = new AbortController();
     const temporizador = setTimeout(() => controlador.abort(), 4500);
@@ -115,7 +120,8 @@ export class EstadoConexionService {
         return;
       }
 
-      this.reportarApiDisponible();
+      if (typeof navigator !== 'undefined' && !navigator.onLine) this.marcarSinRed();
+      else this.reportarApiDisponible();
     } catch {
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
         this.marcarSinRed();
@@ -124,7 +130,6 @@ export class EstadoConexionService {
       }
     } finally {
       clearTimeout(temporizador);
-      this.comprobando = false;
     }
   }
 

@@ -1,0 +1,26 @@
+digraph Contexto {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.3, ranksep=.4, fontname="Arial", labelloc=t, label="PerfumeStore | Reglas de contexto", fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#f6f1e8", color="#38332d", fontname="Arial", fontsize=11, margin=".14,.09"];
+  edge [fontname="Arial", fontsize=10, color="#625a4e"];
+  inicio [label="Evaluar contexto"];
+  api [shape=diamond,label="¿API disponible?"];
+  datos [shape=diamond,label="¿Zona y ubicación\nválidas?"];
+  distancia [shape=diamond,label="¿Distancia ≤ 200 m?"];
+  local [label="REGLA 3\nModo local"];
+  pendiente [label="PENDIENTE\nVerificar zona y GPS"];
+  fuera [label="REGLA 2\nFuera de zona"];
+  dentro [label="REGLA 1\nDentro de zona", fillcolor="#e1e7dc"];
+  restringir [label="Restringir ventas nuevas\nPermitir borradores y consultas"];
+  permitir [label="Habilitar ventas nuevas\ny borradores", fillcolor="#e1e7dc"];
+  inicio -> api;
+  api -> local [label="No"];
+  api -> datos [label="Sí"];
+  datos -> pendiente [label="No"];
+  datos -> distancia [label="Sí"];
+  distancia -> fuera [label="No"];
+  distancia -> dentro [label="Sí"];
+  local -> restringir;
+  pendiente -> restringir;
+  fuera -> restringir;
+  dentro -> permitir;
+}

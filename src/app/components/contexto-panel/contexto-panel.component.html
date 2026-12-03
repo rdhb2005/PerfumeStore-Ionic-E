@@ -1,0 +1,32 @@
+<section class="contexto-panel" aria-label="Contexto operativo">
+  <p class="contexto-eyebrow">REGLAS DE DECISIÓN / UBICACIÓN Y RED</p>
+  <div class="contexto-heading">
+    <strong>CONTEXTO OPERATIVO</strong>
+    <span class="contexto-rule">{{ contexto.decision().regla === null ? 'PENDIENTE' : 'REGLA ' + contexto.decision().regla }}</span>
+  </div>
+  <div class="contexto-grid">
+    <div><span>CONEXIÓN API</span><strong>{{ contexto.conectado() ? 'CONECTADO' : 'SIN CONEXIÓN CONFIRMADA' }}</strong></div>
+    <div><span>UBICACIÓN</span><strong>{{ textoZona }}</strong></div>
+    @if (completo) {
+      <div><span>RADIO DE ZONA</span><strong>{{ radio }} m</strong></div>
+      <div><span>DISTANCIA AL CENTRO</span><strong>{{ contexto.decision().distancia === null ? '—' : contexto.decision().distancia!.toFixed(1) + ' m' }}</strong></div>
+      <div><span>PRECISIÓN GPS</span><strong>{{ contexto.ubicacion() ? contexto.ubicacion()!.precision.toFixed(0) + ' m' : '—' }}</strong></div>
+      <div><span>ZONA DE REFERENCIA</span><strong>{{ contexto.zona() ? 'GUARDADA' : 'SIN CONFIGURAR' }}</strong></div>
+    }
+  </div>
+  <div class="contexto-result" [class.permitido]="contexto.decision().permiteVenta" role="status">
+    <strong>{{ contexto.decision().titulo }}</strong>
+    <p>{{ contexto.decision().mensaje }}</p>
+    <small>VENTA NUEVA: {{ contexto.decision().permiteVenta ? 'HABILITADA' : 'RESTRINGIDA' }} · BORRADORES: HABILITADOS</small>
+  </div>
+  @if (contexto.mensaje()) { <p class="contexto-note" role="status">{{ contexto.mensaje() }}</p> }
+  <ion-button class="contexto-action" expand="block" (click)="contexto.actualizar()" [disabled]="contexto.actualizando() || guardando">
+    {{ contexto.actualizando() ? 'VERIFICANDO CONTEXTO...' : 'ACTUALIZAR CONTEXTO' }}
+  </ion-button>
+  @if (completo) {
+    <ion-button class="contexto-action secundario" expand="block" (click)="fijarZona()" [disabled]="contexto.actualizando() || guardando">
+      {{ contexto.zona() ? 'CAMBIAR ZONA A MI UBICACIÓN' : 'ESTABLECER ZONA AQUÍ' }}
+    </ion-button>
+    <small class="contexto-note">Configuración local de demostración. Se renueva el GPS automáticamente mientras la aplicación esté visible, después de obtener la primera ubicación. También puedes actualizarlo manualmente.</small>
+  }
+</section>

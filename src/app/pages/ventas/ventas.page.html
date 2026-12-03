@@ -16,7 +16,9 @@
         Historial persistente en MySQL. El servidor calcula totales y actualiza el stock.
       </p>
 
-      <ion-button expand="block" (click)="agregarVenta()" class="primary-action" [disabled]="cargando">
+      <app-contexto-panel></app-contexto-panel>
+
+      <ion-button expand="block" (click)="agregarVenta()" class="primary-action" [disabled]="cargando || !contexto.decision().permiteVenta || contexto.actualizando()">
         <span>REGISTRAR VENTA</span>
         <span class="flecha">→</span>
       </ion-button>

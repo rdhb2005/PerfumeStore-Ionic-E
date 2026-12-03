@@ -1,0 +1,19 @@
+:host { display: block; min-width: 0; margin-block: 12px; }
+.contexto-panel { border: 1px solid #28241f; padding: clamp(13px, 4vw, 21px); background: #f6f1e8; color: #25221e; display: grid; gap: 12px; }
+.contexto-eyebrow { margin: 0; font-size: 10px; letter-spacing: .12em; font-weight: 700; }
+.contexto-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.contexto-rule { font-size: 10px; border: 1px solid currentColor; padding: 4px 7px; letter-spacing: .06em; }
+.contexto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.contexto-grid div { border: 1px solid #d6cec1; padding: 9px; min-width: 0; }
+.contexto-grid span, .contexto-grid strong { display: block; overflow-wrap: anywhere; }
+.contexto-grid span { font-size: 10px; letter-spacing: .04em; margin-bottom: 5px; }
+.contexto-grid strong { font-size: 12px; line-height: 1.35; }
+.contexto-result { padding: 12px; background: #e8ded0; border-left: 3px solid #936126; }
+.contexto-result.permitido { background: #e1e7dc; border-color: #46633b; }
+.contexto-result strong { font-size: 14px; }
+.contexto-result p { font-size: 13px; margin: 6px 0; line-height: 1.5; }
+.contexto-result small { display: block; font-size: 10px; line-height: 1.5; font-weight: 700; }
+.contexto-action { margin: 0; min-height: 44px; --background: #25221e; --color: #fff; --border-radius: 0; font-size: 11px; white-space: normal; }
+.contexto-action.secundario { --background: transparent; --color: #25221e; --border-color: #25221e; --border-style: solid; --border-width: 1px; }
+.contexto-note { font-size: 12px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 320px) { .contexto-grid { grid-template-columns: 1fr; } }

@@ -1,3 +1,5 @@
+import { ContextoPanelComponent } from '../../components/contexto-panel/contexto-panel.component';
+import { ContextoService } from '../../services/contexto.service';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
@@ -29,6 +31,7 @@ import { PerfumeService } from '../../services/perfume.service';
   standalone: true,
   imports: [
     CommonModule,
+    ContextoPanelComponent,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -55,6 +58,7 @@ export class VentasPage implements OnInit {
     private readonly clienteService: ClienteService,
     private readonly perfumeService: PerfumeService,
     private readonly cdr: ChangeDetectorRef,
+    readonly contexto: ContextoService,
   ) {}
 
   ngOnInit(): void {
@@ -95,6 +99,10 @@ export class VentasPage implements OnInit {
 
   // Este método valida los datos y registra una venta.
   async agregarVenta(): Promise<void> {
+    if (!this.contexto.decision().permiteVenta) {
+      alert(this.contexto.decision().mensaje);
+      return;
+    }
     if (this.clientes.length === 0) {
       alert('Primero debes registrar un cliente.');
       return;

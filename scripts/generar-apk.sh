@@ -29,11 +29,11 @@ if printf '%s\n' "$MANIFEST" | grep -E 'android:testOnly' | grep -Eqi '0xfffffff
 fi
 BADGING=$("$TOOLS/aapt" dump badging "$APK")
 printf '%s\n' "$BADGING" | grep -E '^package:|^sdkVersion:|^targetSdkVersion:|^native-code:'
-if ! printf '%s\n' "$BADGING" | grep -Eq "^package:.*name='com\.perfumestore\.app'.*versionCode='2'"; then
-  echo 'El APK no corresponde a PerfumeStore versión 1.1.' >&2
+if ! printf '%s\n' "$BADGING" | grep -Eq "^package:.*name='com\.perfumestore\.app'.*versionCode='3'"; then
+  echo 'El APK no corresponde a PerfumeStore versión 1.2.' >&2
   exit 1
 fi
-DEST="$HOME/Desktop/PerfumeStore_Sensores_v1.1.apk"
+DEST="$HOME/Desktop/PerfumeStore_Contexto_v1.2.apk"
 cp "$APK" "$DEST"
 shasum -a 256 "$DEST"
 printf '\nAPK verificado: %s\n' "$DEST"

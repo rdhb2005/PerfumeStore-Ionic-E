@@ -1,3 +1,5 @@
+import { ContextoPanelComponent } from '../../components/contexto-panel/contexto-panel.component';
+import { ContextoService } from '../../services/contexto.service';
 /**
  *este archivo es el controla la pantalla de borradores 
  Desde aqui se mandan llamar las funciones para guardar o modificar los datos.
@@ -34,6 +36,7 @@ import { VentaService } from '../../services/venta.service';
   standalone: true,
   imports: [
     CommonModule,
+    ContextoPanelComponent,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -61,6 +64,7 @@ export class BorradoresPage implements OnInit {
     private readonly perfumeService: PerfumeService,
     private readonly ventaService: VentaService,
     private readonly cdr: ChangeDetectorRef,
+    readonly contexto: ContextoService,
   ) { }
 
   ngOnInit(): void {
@@ -183,6 +187,10 @@ export class BorradoresPage implements OnInit {
 
   // Este método convierte el borrador en una venta real de MySQL.
   async registrarVenta(borrador: BorradorVenta): Promise<void> {
+    if (!this.contexto.decision().permiteVenta) {
+      alert(this.contexto.decision().mensaje);
+      return;
+    }
     if (!confirm('¿Registrar este borrador como una venta real en MySQL?')) return;
 
     try {
